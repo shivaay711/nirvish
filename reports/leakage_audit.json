@@ -1,0 +1,70 @@
+{
+  "n_images": 1780,
+  "chosen_threshold": 6,
+  "n_groups_at_chosen_threshold": 1764,
+  "sweep": [
+    {
+      "threshold": 0,
+      "n_images": 1780,
+      "n_groups": 1772,
+      "n_images_in_multi_groups": 16,
+      "largest_group": 2,
+      "duplicate_rate": 0.004494,
+      "cross_species_groups": 6
+    },
+    {
+      "threshold": 2,
+      "n_images": 1780,
+      "n_groups": 1771,
+      "n_images_in_multi_groups": 18,
+      "largest_group": 2,
+      "duplicate_rate": 0.005056,
+      "cross_species_groups": 6
+    },
+    {
+      "threshold": 4,
+      "n_images": 1780,
+      "n_groups": 1767,
+      "n_images_in_multi_groups": 26,
+      "largest_group": 2,
+      "duplicate_rate": 0.007303,
+      "cross_species_groups": 6
+    },
+    {
+      "threshold": 6,
+      "n_images": 1780,
+      "n_groups": 1764,
+      "n_images_in_multi_groups": 32,
+      "largest_group": 2,
+      "duplicate_rate": 0.008989,
+      "cross_species_groups": 7
+    },
+    {
+      "threshold": 8,
+      "n_images": 1780,
+      "n_groups": 1761,
+      "n_images_in_multi_groups": 38,
+      "largest_group": 2,
+      "duplicate_rate": 0.010674,
+      "cross_species_groups": 7
+    },
+    {
+      "threshold": 10,
+      "n_images": 1780,
+      "n_groups": 1758,
+      "n_images_in_multi_groups": 44,
+      "largest_group": 2,
+      "duplicate_rate": 0.01236,
+      "cross_species_groups": 7
+    },
+    {
+      "threshold": 12,
+      "n_images": 1780,
+      "n_groups": 1754,
+      "n_images_in_multi_groups": 52,
+      "largest_group": 2,
+      "duplicate_rate": 0.014607,
+      "cross_species_groups": 10
+    }
+  ]
+}
