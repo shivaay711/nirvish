@@ -22,7 +22,7 @@ class Thresholds:
         p = np.asarray(p, float)
         d = np.full(p.shape, ABSTAIN, int)
         d[p < self.low] = NONVENOMOUS
-        d[p > self.high] = VENOMOUS
+        d[p >= self.high] = VENOMOUS
         return d
 
     def as_dict(self):

@@ -21,7 +21,7 @@ def load(cfg=CFG):
     man = pd.read_csv(cfg.data_dir / "manifest.csv")
     blob = np.load(cfg.artifacts_dir / "features.npz", allow_pickle=True)
     X, Xf = blob["X"], blob["X_flip"]
-    if len(man) != len(X):
+    if len(man) != len(X) or len(man) != len(Xf):
         raise RuntimeError("manifest and features disagree - rerun prepare_data.py")
     return man, X, Xf, list(blob["feature_names"])
 

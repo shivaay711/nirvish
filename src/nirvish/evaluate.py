@@ -10,6 +10,7 @@ import numpy as np
 from sklearn.metrics import (average_precision_score, balanced_accuracy_score,
                              confusion_matrix, f1_score, precision_score,
                              recall_score, roc_auc_score)
+from sklearn.model_selection import train_test_split
 
 from . import calibrate
 from .config import CFG
@@ -27,21 +28,25 @@ def boot(fn, y, p, n, seed):
         s = rng.integers(0, len(y), len(y))
         if len(np.unique(y[s])) > 1:
             vals.append(fn(y[s], p[s]))
+    point = float(fn(y, p))
+    if not vals:                            # every resample drew a single class
+        return {"point": point, "lo": point, "hi": point}
     a = np.array(vals)
-    return {"point": float(fn(y, p)),
+    return {"point": point,
             "lo": float(np.percentile(a, 2.5)),
             "hi": float(np.percentile(a, 97.5))}
 
 
 def refit(man, X, Xf, col, name, cfg):
     """Train/calibrate/test on a given split column, for the comparisons."""
-    Xtr, ytr = split(man, X, col, "train")
-    Xtr_f, _ = split(man, Xf, col, "train")
-    Xtr, ytr = np.vstack([Xtr, Xtr_f]), np.concatenate([ytr, ytr])
+    Xtr0, ytr0 = split(man, X, col, "train")
+    Xtrf0, _ = split(man, Xf, col, "train")
     Xva, yva = split(man, X, col, "val")
     Xte, yte = split(man, X, col, "test")
-    if len(yva) == 0:                       # open-set split has no val partition
-        Xva, yva = Xtr, ytr
+    if len(yva) == 0:                       # open-set split has no val partition - carve one out
+        Xtr0, Xva, Xtrf0, _, ytr0, yva = train_test_split(
+            Xtr0, Xtrf0, ytr0, test_size=0.2, stratify=ytr0, random_state=cfg.seed)
+    Xtr, ytr = np.vstack([Xtr0, Xtrf0]), np.concatenate([ytr0, ytr0])
 
     est = build_models(cfg.seed)[name].fit(Xtr, ytr)
     p_te = proba(est, Xte)

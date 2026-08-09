@@ -169,7 +169,7 @@ def triage(p, decision_code, lat=None, lon=None, facilities=None, species=None):
 
     facs = []
     if lat is not None and lon is not None:
-        facs = route(lat, lon, syndrome if syndrome != "none" else "neurotoxic",
+        facs = route(lat, lon, syndrome,
                      facilities if facilities is not None else load_facilities())
 
     return Triage(decision, float(p), band, syndrome, basis, action, facilities=facs)

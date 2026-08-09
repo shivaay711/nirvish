@@ -34,7 +34,7 @@ def _deal(items, test_frac, val_frac, rng):
     n_test = int(round(n * test_frac))
     n_val = int(round((n - n_test) * val_frac))
     if n >= 3:
-        n_test = max(1, n_test)
+        n_test = max(1, min(n_test, n - 2))
         n_val = max(1, min(n_val, n - n_test - 1))
     return set(items[:n_test]), set(items[n_test:n_test + n_val])
 

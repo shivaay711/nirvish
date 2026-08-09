@@ -52,7 +52,7 @@ class CostMatrix:
 
 @dataclass(frozen=True)
 class Config:
-    dataset_dir: Path = Path("/home/claude/snakes")
+    dataset_dir: Path = ROOT / "snakes"
     artifacts_dir: Path = ROOT / "artifacts"
     reports_dir: Path = ROOT / "reports"
     data_dir: Path = ROOT / "data"
