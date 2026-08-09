@@ -13,3 +13,4 @@ web/static/samples/*
 # the dataset is not redistributed - scripts/prepare_data.py fetches it
 snakes/
 *.pdf
+*.pptx
