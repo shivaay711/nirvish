@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# generated locally by the pipeline
+artifacts/
+data/manifest.csv
+reports/*.log
+web/static/samples/*
+!web/static/samples/.gitkeep
+
+# the dataset is not redistributed - scripts/prepare_data.py fetches it
+snakes/
+*.pdf
