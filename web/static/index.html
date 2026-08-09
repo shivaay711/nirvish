@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIRVISH — snakebite triage with abstention</title>
+<link rel="icon" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">NIRVISH <small>निर्विष · snakebite triage</small></div>
+    <nav>
+      <button id="tab-triage" aria-selected="true">Triage</button>
+      <button id="tab-evidence">Evidence</button>
+      <button id="theme" class="ghost" title="Toggle theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ==================== TRIAGE ==================== -->
+<section id="view-triage">
+  <div class="hero">
+    <h1>A confident wrong answer kills.</h1>
+    <p>India loses an estimated 58,000 people a year to snakebite — about half the world's
+       total — and 43% of those deaths happen before the victim reaches a hospital.
+       NIRVISH decides <em>when it should not answer</em>, and routes the victim to a
+       facility that can actually treat them.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>1 · Photograph of the snake</h2>
+      <p class="sub">Pick a held-out test image, or upload your own.</p>
+      <div class="samples" id="samples"></div>
+      <div class="drop" id="drop">
+        Drop an image here, or click to choose a file
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <label class="muted">Bite location</label>
+        <select id="loc" class="ghost">
+          <option value="26.9124,75.7873">Jaipur (urban)</option>
+          <option value="27.1670,75.7220">Chomu (rural)</option>
+          <option value="27.7020,76.1990">Kotputli (remote)</option>
+          <option value="">No location</option>
+        </select>
+        <button class="btn" id="run" disabled>Analyse</button>
+      </div>
+      <div id="status" class="muted" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Image</h2>
+      <p class="sub">Resized to 256×256 before feature extraction.</p>
+      <img id="preview" class="preview" alt="" hidden>
+      <div id="noimg" class="muted">No image selected yet.</div>
+    </div>
+  </div>
+
+  <div id="result" hidden class="stack" style="margin-top:18px">
+
+    <div class="card">
+      <div id="verdict" class="verdict"></div>
+
+      <div class="band">
+        <div class="band-track">
+          <div class="band-shade" id="shade"></div>
+          <div class="band-marker" id="marker"></div>
+        </div>
+        <div class="band-scale">
+          <span>0 · non-venomous</span><span id="bandLabel"></span><span>1 · venomous</span>
+        </div>
+      </div>
+      <p class="muted" id="bandNote"></p>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div><div class="label muted">Calibrated P(venomous)</div><div id="pv" style="font-size:22px;font-weight:600"></div></div>
+        <div><div class="label muted">Anticipated syndrome</div><div id="syn" style="font-size:22px;font-weight:600"></div></div>
+        <div><div class="label muted">Inference</div><div id="ms" style="font-size:22px;font-weight:600"></div></div>
+      </div>
+      <p class="muted" id="synBasis" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card">
+      <h2>2 · First aid, while you travel</h2>
+      <p class="sub">From the Indian National Snakebite Management Protocol.</p>
+      <div class="aid">
+        <div><h3>Do</h3><ul id="aidDo"></ul></div>
+        <div><h3>Do not</h3><ul id="aidNot"></ul></div>
+      </div>
+      <div class="notice" id="healerWarn"></div>
+    </div>
+
+    <div class="card">
+      <h2>3 · Where to go</h2>
+      <p class="sub">Ranked by time to <em>treatment</em>, not distance. A facility with no antivenom
+         is not a destination, it is a delay.</p>
+      <table>
+        <thead><tr>
+          <th>Facility</th><th>Type</th><th class="num">Distance</th><th class="num">ETA</th>
+          <th>Antivenom</th><th>Capability</th><th>Stock report</th>
+        </tr></thead>
+        <tbody id="facilities"></tbody>
+      </table>
+      <p class="muted" style="margin-top:12px" id="facNote"></p>
+    </div>
+
+    <div class="card">
+      <h2>4 · What the model looked at</h2>
+      <p class="sub">Occlusion sensitivity — we slide a patch over the image and measure how far
+         the score actually moves. Slow on purpose: it is measured, not inferred from gradients.</p>
+      <button class="btn secondary" id="explain">Run occlusion analysis</button>
+      <div id="explainOut" style="margin-top:16px"></div>
+    </div>
+
+    <p class="muted" id="disclaimer"></p>
+  </div>
+</section>
+
+<!-- ==================== EVIDENCE ==================== -->
+<section id="view-evidence" hidden>
+  <div class="hero">
+    <h1>Evidence</h1>
+    <p>Every number on this page is read from <code>reports/metrics.json</code>, which is written by
+       <code>python -m nirvish.evaluate</code>. Nothing here is typed by hand, including the results
+       that make the model look bad.</p>
+  </div>
+  <div id="evidence"></div>
+</section>
+
+</main>
+
+<script src="/static/js/charts.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
